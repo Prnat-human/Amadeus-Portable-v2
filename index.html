@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="prnat">
+  <title>Amadeus by prnat · Windows x64 下载选择</title>
+  <meta name="description" content="Amadeus Windows x64 整合包：先选择语音方式，再下载对应安装包。by prnat。">
+  <style>
+:root { color-scheme: dark; --bg:#081415; --panel:rgba(10,27,29,.88); --line:rgba(140,207,201,.28); --ink:#dcebe7; --muted:#8ea9a5; --accent:#7ad7cb; --warm:#e8d9be; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; min-height:100vh; color:var(--ink); font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; background:
+  radial-gradient(circle at 78% 8%, rgba(58,128,120,.28), transparent 40%),
+  radial-gradient(circle at 8% 92%, rgba(167,130,80,.16), transparent 35%),
+  repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 42px),
+  repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 42px),
+  #081415; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { width:min(1040px, calc(100% - 32px)); margin:0 auto; padding:40px 0 28px; }
+.hero { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; padding:12px 0 26px; border-bottom:1px solid var(--line); }
+.wordmark { font-family: Georgia, "Times New Roman", serif; line-height:1; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+.wordmark .logo { font-size:clamp(42px, 8vw, 78px); letter-spacing:-2px; color:#f0ece0; font-weight:400; }
+.wordmark .by { font-family: "Segoe UI", sans-serif; font-size:14px; letter-spacing:1px; color:var(--muted); }
+.tagline { margin:14px 0 0; color:var(--muted); font-size:14px; letter-spacing:.4px; }
+.hero-meta { text-align:right; font-size:12px; color:var(--muted); line-height:1.8; }
+.hero-meta strong { color:var(--warm); font-weight:600; }
+.crumbs { display:flex; gap:8px; flex-wrap:wrap; margin:24px 0 18px; font-size:12px; color:var(--muted); }
+.crumbs span { border:1px solid var(--line); border-radius:999px; padding:5px 11px; background:rgba(7,21,23,.55); }
+.crumbs span.on { color:#071314; background:var(--accent); border-color:var(--accent); font-weight:600; }
+.panel { border:1px solid var(--line); border-radius:14px; background:var(--panel); padding:26px; box-shadow:0 18px 60px rgba(0,0,0,.28); backdrop-filter: blur(6px); }
+h1 { font-size:clamp(22px, 3vw, 30px); margin:0 0 8px; color:#f2eedf; font-weight:600; letter-spacing:.2px; }
+h2 { font-size:17px; margin:24px 0 8px; color:var(--warm); font-weight:600; }
+p { line-height:1.75; color:#c3d6d2; }
+.sub { margin:0 0 18px; color:var(--muted); }
+.note { border-left:2px solid var(--accent); padding:8px 14px; background:rgba(122,215,203,.05); color:#b8ceca; margin:16px 0; font-size:13px; line-height:1.7; }
+.fine { color:var(--muted); font-size:12px; line-height:1.75; }
+.choice-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+label.choice { position:relative; display:block; border:1px solid var(--line); border-radius:12px; padding:18px; background:rgba(6,18,20,.6); cursor:pointer; transition:.18s; }
+label.choice:hover { border-color:rgba(140,220,210,.62); transform:translateY(-1px); }
+label.choice:has(input:checked) { border-color:var(--accent); box-shadow:0 0 0 1px rgba(122,215,203,.25), inset 0 0 34px rgba(122,215,203,.06); }
+label.choice input { accent-color:var(--accent); position:absolute; top:18px; right:18px; }
+label.choice strong { display:block; font-size:16px; margin-bottom:7px; color:#edf4ef; }
+label.choice em { font-style:normal; color:var(--muted); font-size:13px; line-height:1.65; display:block; }
+label.choice .tag { display:inline-block; margin-top:10px; font-size:11px; color:#061211; background:var(--accent); border-radius:4px; padding:2px 6px; font-weight:600; }
+.form-row { display:flex; gap:18px; flex-wrap:wrap; margin:16px 0; }
+.field { flex:1 1 220px; }
+.field label { display:block; font-size:13px; color:var(--muted); margin-bottom:7px; }
+select { width:100%; background:#07191b; border:1px solid var(--line); color:var(--ink); border-radius:8px; padding:11px 12px; font-size:14px; }
+.check { display:flex; gap:10px; align-items:center; font-size:14px; color:#d3e3df; padding:10px 0; }
+.check input { accent-color:var(--accent); width:17px; height:17px; }
+.row { display:flex; justify-content:space-between; gap:14px; align-items:center; margin-top:24px; flex-wrap:wrap; }
+button { font:inherit; cursor:pointer; border-radius:9px; padding:11px 20px; border:1px solid var(--line); color:var(--ink); background:transparent; }
+button.primary { background:var(--accent); color:#061211; border-color:var(--accent); font-weight:700; }
+button:hover { filter:brightness(1.08); }
+button[disabled] { opacity:.45; cursor:not-allowed; }
+ul.files { list-style:none; margin:8px 0 4px; padding:0; border-top:1px solid var(--line); }
+ul.files li { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:9px 0; border-bottom:1px solid rgba(140,207,201,.12); font-size:13px; }
+ul.files li .fmeta { color:var(--muted); font-size:12px; white-space:nowrap; }
+pre { background:#051113; border:1px solid var(--line); color:#b7d6cf; padding:12px 14px; border-radius:8px; overflow-x:auto; font-size:12px; line-height:1.65; white-space:pre-wrap; word-break:break-all; }
+details { border:1px solid var(--line); border-radius:9px; padding:10px 14px; background:rgba(5,16,18,.45); margin:12px 0; }
+summary { cursor:pointer; color:var(--warm); font-size:13px; }
+.selected { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
+.selected span { font-size:12px; padding:4px 10px; border-radius:999px; border:1px solid var(--line); color:#d5e6e1; background:rgba(7,21,23,.6); }
+.footer { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:22px; color:var(--muted); font-size:12px; line-height:1.8; }
+.footer a { color:#a8c7c1; }
+[hidden] { display:none !important; }
+@media (max-width:760px) { .choice-grid { grid-template-columns:1fr; } .panel { padding:20px; } .hero-meta { text-align:left; } }
+</style>
+</head>
+<body>
+  <!-- Amadeus by prnat · 这是一个静态选择页；没有遥测，也不会调用任何模型 API。 -->
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <div class="wordmark"><span class="logo">Amadeus</span><span class="by">by prnat</span></div>
+        <p class="tagline">Windows 10 / 11 x64 整合包 · 先选择，再下载</p>
+      </div>
+      <div class="hero-meta">
+        <strong>v1.2.0</strong> · 2026-12-20<br>
+        静态下载页 · 无 API Key · 不消耗作者额度
+      </div>
+    </header>
+
+    <nav class="crumbs" aria-label="下载步骤">
+      <span data-crumb="0" class="on">01 开始</span>
+      <span data-crumb="1">02 语音方式</span>
+      <span data-crumb="2">03 语言与语音输入</span>
+      <span data-crumb="3">04 下载清单</span>
+    </nav>
+
+    <main class="panel">
+      <section data-step-panel="0">
+        <h1>欢迎使用 Amadeus 整合包</h1>
+        <p class="sub">这个页面只负责把适合你的安装包选出来，不包含任何 API Key，也不会替任何人调用模型。</p>
+        <div class="note">你会在下载后得到和普通软件类似的安装包文件；解压、首次配置向导、启动都由你自己完成。语言与语音输入的选择会预先放进一个很小的配置预设里，仍可在向导里改。</div>
+        <h2>这个整合包里有什么</h2>
+        <p>角色桌面伙伴与聊天、长期记忆、本地或云端语音、桌面壁纸与小卡片、B 站陪看、C 学习（需本机另行安装 Dev-C++ 6.3）等。程序源码、角色/界面资产与第三方依赖都在本包内；不含 API Key、聊天记录、长期记忆、个人设置或作者账号凭据。</p>
+        <h2>不会发生的事</h2>
+        <p>本页没有登录、充值、遥测或自动测试；下载器/配置向导都不会自动请求 AI API。只有你自己在向导中点击「测试连接」，或之后在聊天中使用你自己填写并保存的 Key 时，才会消耗你自己的额度。</p>
+        <div class="row"><span class="fine">整理与下载页：by prnat</span><button class="primary" id="to-voice">选择语音方式 →</button></div>
+      </section>
+
+      <section data-step-panel="1" hidden>
+        <h1>先选语音方式</h1>
+        <p class="sub">选择会直接影响你要下载哪些文件；之后也可以补下本地语音模型包。</p>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="radio" name="voice-mode" value="cloud" checked>
+            <strong>云端语音（推荐）</strong>
+            <em>只下载核心包，体积更小。语音合成/语音输入使用你自己的 SiliconFlow Key 和音色。</em>
+            <span class="tag">核心包</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="voice-mode" value="local">
+            <strong>本地语音</strong>
+            <em>核心包 + 本地语音模型包。包含 GPT-SoVITS 模型与推理依赖，不需要云端 TTS Key；CPU 也能跑但较慢。</em>
+            <span class="tag">核心包 + 本地模型包</span>
+          </label>
+        </div>
+        <div class="note" id="local-hint">本地语音版需要把本地语音模型包解压到与核心包同一目录；解压后配置向导才会启用「本地语音」选项。云端语音版不含本地模型，向导中该选项会禁用。</div>
+        <div class="row"><button id="back-0">← 上一步</button><button class="primary" id="to-prefs">下一步 →</button></div>
+      </section>
+
+      <section data-step-panel="2" hidden>
+        <h1>语言与语音输入偏好</h1>
+        <p class="sub">这些选项会写入一个 安装预设，在第一次打开配置向导时预填；向导里仍然可以改。</p>
+        <div class="form-row">
+          <div class="field">
+            <label for="lang">语音输出语言</label>
+            <select id="lang">
+              <option value="zh">中文</option>
+              <option value="ja">日文</option>
+              <option value="en">英文</option>
+            </select>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="asr" checked>启用语音输入（ASR；需要你自己的云端 ASR Key，或按说明自备本地 ASR 模型）</label>
+        <div class="note">此页不会要求你输入任何 Key。请只在安装后的本机配置向导里填写自己的 Key；不要把 Key 发到下载页、仓库或聊天记录中。</div>
+        <div class="row"><button id="back-1">← 上一步</button><button class="primary" id="to-download">查看我的下载清单 →</button></div>
+      </section>
+
+      <section data-step-panel="3" hidden>
+        <h1>你的下载清单</h1>
+        <p class="sub">以下文件都在同一个文件夹即可；先合并分卷，再用 7-Zip 解压。</p>
+        <div class="selected" id="selection-summary"></div>
+        <div class="note" id="quick-guide"></div>
+
+        <h2>核心包（必下）</h2>
+        <p class="fine" id="core-summary"></p>
+        <ul class="files" id="core-list"></ul>
+        <details><summary>合并核心包分卷</summary><pre id="core-merge"></pre></details>
+
+        <div id="local-block" hidden>
+          <h2>本地语音模型包（你选择了本地语音）</h2>
+          <p class="fine" id="local-summary"></p>
+          <ul class="files" id="local-list"></ul>
+          <details><summary>合并本地语音模型包分卷</summary><pre id="local-merge"></pre></details>
+        </div>
+
+        <h2>我的安装预设</h2>
+        <ul class="files"><li><a id="preset-link" href="#" target="_blank" rel="noopener"><span id="preset-name"></span></a><span class="fmeta"><span id="preset-label"></span>；很小，包含你的语言/语音输入选择</span></li></ul>
+        <p class="fine">解压后会出现 <code>Amadeus-Portable-Windows-x64/setup/preset.json</code>；请把它解压到与核心包相同的目录，配置向导会在第一次启动时读取。</p>
+
+        <h2>校验与更多说明</h2>
+        <p><a id="checksum-link" href="#" target="_blank" rel="noopener">SHA256SUMS.txt</a> · <a href="https://github.com/Prnat-human/Amadeus-Portable-v2/blob/main/README.md" target="_blank" rel="noopener">GitHub 说明</a> · <a href="https://gitee.com/natural-birth/amadeusxiazaibaozhenghebao" target="_blank" rel="noopener">Gitee 说明页</a> · <a href="https://github.com/Prnat-human/Amadeus-Portable-v2/releases/latest" target="_blank" rel="noopener">GitHub Releases</a></p>
+        <div class="note">解压后请双击 <strong>配置向导.bat</strong>。需要你本人填写 DeepSeek API Key；云端语音/ASR 使用你自己的 SiliconFlow Key 与音色。向导和本下载页都不会调用作者的额度。使用云端功能时按你与服务商的条款自行计费。</div>
+        <div class="row"><button id="back-2">← 上一步</button><a class="fine" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">回到顶部 ↑</a></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>Amadeus 整合包 · 整理与下载页 by prnat · v1.2.0<br>程序源码、角色与第三方资源版权归各自作者；详见包内 LICENSE 与 THIRD_PARTY_NOTICES。</div>
+      <div><a href="https://github.com/Prnat-human/Amadeus-Portable-v2">GitHub 仓库</a> · <a href="https://gitee.com/natural-birth/amadeusxiazaibaozhenghebao">Gitee 说明页</a><br>没有遥测 · 没有自动 API 调用 · 不携带任何人的 Key</div>
+    </footer>
+  </div>
+  <span hidden>prnat was here · 2026-12-20</span>
+  <script>
+(() => {
+  'use strict'
+  // Amadeus portable download selector · by prnat
+  const MANIFEST = {"version": "v1.2.0", "date": "2026-12-20", "author": "prnat", "core": {"full": "Amadeus-Portable-Windows-x64-Core.zip", "full_bytes": 4281469379, "full_sha256": "6cd7de2b055c156e49539f878f62670e962df52dafb5901128ff895753f1f769", "parts": [{"name": "Amadeus-Portable-Windows-x64-Core.zip.part1", "bytes": 1600000000, "sha256": "9e1439f8b407c8501adc1de4c04960527e9bdc5a6ae37ef600aa051205728d1c"}, {"name": "Amadeus-Portable-Windows-x64-Core.zip.part2", "bytes": 1600000000, "sha256": "2ad8342f3c0419092d0abc7bdb08c5fcd1195a8c852c4581fbe1c2bb5820cebd"}, {"name": "Amadeus-Portable-Windows-x64-Core.zip.part3", "bytes": 1081469379, "sha256": "9cf21b0f9fd0757b15c03a691b0f51b3c43e94fc226f252d9d19c53e329b62b3"}]}, "local": {"full": "Amadeus-Portable-Windows-x64-LocalVoice.zip", "full_bytes": 2083224163, "full_sha256": "a87c3b8b99f35349ac2b37648e3c8a3b6d3b64c9bd2bfcc891c0d81742ab92ee", "parts": [{"name": "Amadeus-Portable-Windows-x64-LocalVoice.zip.part1", "bytes": 1600000000, "sha256": "45c48a0818889c44f251257cf44b493aa184b40fba95c93d3fe23f558ddb4f26"}, {"name": "Amadeus-Portable-Windows-x64-LocalVoice.zip.part2", "bytes": 483224163, "sha256": "2e5330f7b42afc6d0ae042e57cd1e5ae9981b009d8cba9881225cc2e14eefcfb"}]}}
+  const RELEASE = "https://github.com/Prnat-human/Amadeus-Portable-v2/releases/latest/download/"
+  const AUTHOR = 'prnat'
+  const state = { step: 0, voice: 'cloud', lang: 'zh', asr: true }
+  const $ = (id) => document.getElementById(id)
+  const fmt = (n) => n >= 1e9 ? (n / 1e9).toFixed(2) + ' GB' : n >= 1e6 ? (n / 1e6).toFixed(1) + ' MB' : n >= 1e3 ? (n / 1e3).toFixed(1) + ' KB' : n + ' B'
+  const partLink = (name) => RELEASE + encodeURIComponent(name)
+  const setStep = (n) => {
+    state.step = Math.max(0, Math.min(3, n))
+    document.querySelectorAll('[data-step-panel]').forEach((el) => { el.hidden = Number(el.dataset.stepPanel) !== state.step })
+    document.querySelectorAll('.crumbs span').forEach((el) => {
+      const i = Number(el.dataset.crumb)
+      el.classList.toggle('on', i === state.step)
+    })
+    if (state.step === 3) renderFinal()
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+  const currentVoice = () => document.querySelector('input[name="voice-mode"]:checked').value
+  const currentLang = () => $('lang').value
+  const currentAsr = () => $('asr').checked
+  const fileRow = (item) => `<li><a href="${partLink(item.name)}" target="_blank" rel="noopener">${item.name}</a><span class="fmeta">${fmt(item.bytes)}</span></li>`
+  const coreMerge = () => `copy /b ${MANIFEST.core.parts.map((p) => p.name).join('+')} ${MANIFEST.core.full}`
+  const localMerge = () => `copy /b ${MANIFEST.local.parts.map((p) => p.name).join('+')} ${MANIFEST.local.full}`
+  function renderFinal() {
+    const mode = state.voice
+    const langLabel = { zh: '中文', ja: '日文', en: '英文' }[state.lang]
+    const asrLabel = state.asr ? '启用语音输入' : '不启用语音输入'
+    $('selection-summary').innerHTML = `<span>${mode === 'local' ? '本地语音版' : '云端语音版'}</span><span>${langLabel}</span><span>${asrLabel}</span>`
+    $('core-list').innerHTML = MANIFEST.core.parts.map(fileRow).join('')
+    $('core-merge').textContent = coreMerge()
+    $('core-summary').textContent = `${MANIFEST.core.parts.length} 个分卷合并后解压，约 ${fmt(MANIFEST.core.full_bytes)}`
+    const localBlock = $('local-block')
+    localBlock.hidden = mode !== 'local'
+    if (mode === 'local') {
+      $('local-list').innerHTML = MANIFEST.local.parts.map(fileRow).join('')
+      $('local-merge').textContent = localMerge()
+      $('local-summary').textContent = `${MANIFEST.local.parts.length} 个分卷，约 ${fmt(MANIFEST.local.full_bytes)}；解压到核心包同一目录`
+    }
+    const preset = `presets/${mode}-${state.lang}-asr${state.asr ? 1 : 0}.zip`
+    $('preset-link').href = preset
+    $('preset-name').textContent = preset.split('/').pop()
+    $('preset-label').textContent = state.voice === 'local' ? '本地语音模型包 + 配置预设' : '核心包 + 配置预设'
+    $('checksum-link').href = partLink('SHA256SUMS.txt')
+    $('quick-guide').textContent = state.voice === 'local'
+      ? '下载核心包分卷、本地语音模型分卷和配置预设。合并核心包、合并本地语音包，分别解压到同一个目录；配置预设也解压到该目录。双击「配置向导.bat」，填入你自己的 API Key，按提示完成。'
+      : '下载核心包分卷和配置预设。合并核心包并解压；配置预设解压到同一目录。双击「配置向导.bat」，填入你自己的 API Key，按提示完成。'
+  }
+  const bind = () => {
+    $('to-voice').addEventListener('click', () => setStep(1))
+    $('to-prefs').addEventListener('click', () => { state.voice = currentVoice(); setStep(2) })
+    $('to-download').addEventListener('click', () => { state.lang = currentLang(); state.asr = currentAsr(); setStep(3) })
+    $('back-0').addEventListener('click', () => setStep(0))
+    $('back-1').addEventListener('click', () => setStep(1))
+    $('back-2').addEventListener('click', () => setStep(2))
+    document.querySelectorAll('input[name="voice-mode"]').forEach((el) => el.addEventListener('change', () => {
+      const hint = $('local-hint'); if (hint) hint.hidden = el.value !== 'local'
+    }))
+    setStep(0)
+  }
+  document.addEventListener('DOMContentLoaded', bind)
+})()
+</script>
+</body>
+</html>
