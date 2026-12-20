@@ -60,7 +60,7 @@ Get-FileHash .\Amadeus-Portable-Windows-x64-Core.zip -Algorithm SHA256
 Get-FileHash .\Amadeus-Portable-Windows-x64-LocalVoice.zip -Algorithm SHA256
 ```
 
-用 **7-Zip** 解压核心包，得到 `Amadeus-Portable-Windows-x64` 文件夹。若选了本地语音，把本地语音包也解压到同一目录（合并 `app` 文件夹）；下载页生成的配置预设 zip 同样解压到同一目录（会合并 `setup/preset.json`）。
+用 **7-Zip** 解压核心包，得到 `Amadeus-Portable-Windows-x64` 文件夹。若选了本地语音，把本地语音模型包解压到**这个文件夹的上一级目录**（7-Zip 选「解压到当前文件夹」），让它合并进已有的 `Amadeus-Portable-Windows-x64`（不会产生嵌套文件夹）；下载页生成的配置预设 zip 也同样解压到上一级目录（合并 `setup/preset.json`）。**不要**把它们解压进 `Amadeus-Portable-Windows-x64` 里面，否则会出现两层同名文件夹，向导读不到预设/模型。
 
 ## 首次运行
 

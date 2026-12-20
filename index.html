@@ -161,7 +161,7 @@ summary { cursor:pointer; color:var(--warm); font-size:13px; }
 
         <h2>我的安装预设</h2>
         <ul class="files"><li><a id="preset-link" href="#" target="_blank" rel="noopener"><span id="preset-name"></span></a><span class="fmeta"><span id="preset-label"></span>；很小，包含你的语言/语音输入选择</span></li></ul>
-        <p class="fine">解压后会出现 <code>Amadeus-Portable-Windows-x64/setup/preset.json</code>；请把它解压到与核心包相同的目录，配置向导会在第一次启动时读取。</p>
+        <p class="fine">解压后会出现 <code>Amadeus-Portable-Windows-x64/setup/preset.json</code>；请在核心包解压出的文件夹的<strong>上一级</strong>目录解压这个预设（7-Zip 选「解压到当前文件夹」），让它合并进已有的 <code>Amadeus-Portable-Windows-x64</code> 文件夹，而不是再套一层。配置向导会在第一次启动时读取。</p>
 
         <h2>校验与更多说明</h2>
         <p><a id="checksum-link" href="#" target="_blank" rel="noopener">SHA256SUMS.txt</a> · <a href="https://github.com/Prnat-human/Amadeus-Portable-v2/blob/main/README.md" target="_blank" rel="noopener">GitHub 说明</a> · <a href="https://gitee.com/natural-birth/amadeusxiazaibaozhenghebao" target="_blank" rel="noopener">Gitee 说明页</a> · <a href="https://github.com/Prnat-human/Amadeus-Portable-v2/releases/latest" target="_blank" rel="noopener">GitHub Releases</a></p>
@@ -224,8 +224,8 @@ summary { cursor:pointer; color:var(--warm); font-size:13px; }
     $('preset-label').textContent = state.voice === 'local' ? '本地语音模型包 + 配置预设' : '核心包 + 配置预设'
     $('checksum-link').href = partLink('SHA256SUMS.txt')
     $('quick-guide').textContent = state.voice === 'local'
-      ? '下载核心包分卷、本地语音模型分卷和配置预设。合并核心包、合并本地语音包，分别解压到同一个目录；配置预设也解压到该目录。双击「配置向导.bat」，填入你自己的 API Key，按提示完成。'
-      : '下载核心包分卷和配置预设。合并核心包并解压；配置预设解压到同一目录。双击「配置向导.bat」，填入你自己的 API Key，按提示完成。'
+      ? '下载核心包分卷、本地语音模型分卷和配置预设。合并核心包、合并本地语音包；在同一个父文件夹里分别解压核心包、本地语音包和配置预设（选「解压到当前文件夹」），让它们合并到同一个 Amadeus-Portable-Windows-x64 文件夹，不要把模型包/预设包解压进这个文件夹里面。双击 Amadeus-Portable-Windows-x64 里的「配置向导.bat」，填入你自己的 API Key，按提示完成。'
+      : '下载核心包分卷和配置预设。合并核心包后解压；再把配置预设解压到与 Amadeus-Portable-Windows-x64 同级的父文件夹（选「解压到当前文件夹」），让它合并进同一个文件夹，不要解压到文件夹里面。双击「配置向导.bat」，填入你自己的 API Key，按提示完成。'
   }
   const bind = () => {
     $('to-voice').addEventListener('click', () => setStep(1))
