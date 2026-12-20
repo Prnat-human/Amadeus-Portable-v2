@@ -26,16 +26,16 @@ Amadeus 桌面版 Windows x64 整合包的公开下载仓库。仓库只放下�
 
 约 4.28 GB，3 个分卷：
 
-- `Amadeus-Portable-Windows-x64-Core.zip.part1` (1.60 GB)
-- `Amadeus-Portable-Windows-x64-Core.zip.part2` (1.60 GB)
-- `Amadeus-Portable-Windows-x64-Core.zip.part3` (1.08 GB)
+- [Amadeus-Portable-Windows-x64-Core.zip.part1](https://github.com/Prnat-human/Amadeus-Portable-v2/releases/latest/download/Amadeus-Portable-Windows-x64-Core.zip.part1) (1.60 GB)
+- [Amadeus-Portable-Windows-x64-Core.zip.part2](https://github.com/Prnat-human/Amadeus-Portable-v2/releases/latest/download/Amadeus-Portable-Windows-x64-Core.zip.part2) (1.60 GB)
+- [Amadeus-Portable-Windows-x64-Core.zip.part3](https://github.com/Prnat-human/Amadeus-Portable-v2/releases/latest/download/Amadeus-Portable-Windows-x64-Core.zip.part3) (1.08 GB)
 
 ### 本地语音模型包（仅本地语音版需要）
 
 约 2.08 GB，2 个分卷：
 
-- `Amadeus-Portable-Windows-x64-LocalVoice.zip.part1` (1.60 GB)
-- `Amadeus-Portable-Windows-x64-LocalVoice.zip.part2` (483.2 MB)
+- [Amadeus-Portable-Windows-x64-LocalVoice.zip.part1](https://github.com/Prnat-human/Amadeus-Portable-v2/releases/latest/download/Amadeus-Portable-Windows-x64-LocalVoice.zip.part1) (1.60 GB)
+- [Amadeus-Portable-Windows-x64-LocalVoice.zip.part2](https://github.com/Prnat-human/Amadeus-Portable-v2/releases/latest/download/Amadeus-Portable-Windows-x64-LocalVoice.zip.part2) (483.2 MB)
 
 如果你选择了本地语音，以上两组分卷都需要下载；下载页也会给出包含你语言/ASR 选择的 `presets/*.zip`。
 
